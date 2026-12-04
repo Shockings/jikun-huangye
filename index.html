@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>饥困荒野 · 生存手册</title>
+<meta name="description" content="《饥困荒野》手游攻略：四季生存、季节Boss打法、无眼鹿圈养、家园种植、天体主线全流程。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#241a13;
+    --ink-soft:#4a382c;
+    --bg:#15100c;
+    --bg2:#1e1710;
+    --paper:#efe3c8;
+    --paper2:#e5d6b6;
+    --gold:#d8a24a;
+    --gold-dim:#a87c34;
+    --blood:#a03d2c;
+    --line:#3a2a1e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:var(--ink)}
+
+  /* ===== 顶部导航 ===== */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,15,11,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:0 20px;
+    height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:baseline;gap:8px;flex-shrink:0}
+  .brand-main{
+    font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;
+    letter-spacing:.06em;color:var(--gold);
+  }
+  .brand-sub{font-size:11px;letter-spacing:.18em;color:#8a7358}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{
+    padding:6px 11px;border-radius:3px;font-size:13px;color:#c9b89a;
+    transition:background .18s,color .18s;
+  }
+  .nav-links a span{display:inline-block}
+  .nav-links a:hover{background:rgba(216,162,74,.12);color:var(--paper)}
+  .nav-links a.on{background:rgba(216,162,74,.16);color:var(--gold)}
+
+  /* ===== 版心 ===== */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .view{display:none;animation:fade .35s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ===== 首屏 ===== */
+  .hero{padding:72px 0 56px;position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%,rgba(216,162,74,.10),transparent 62%);
+  }
+  .eyebrow{
+    font-size:11px;letter-spacing:.3em;color:var(--gold-dim);
+    text-transform:uppercase;margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:"Noto Serif SC",serif;font-size:clamp(34px,6vw,60px);
+    font-weight:900;line-height:1.2;letter-spacing:.02em;
+    color:var(--paper);margin-bottom:18px;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .lede{max-width:660px;color:#b8a68a;font-size:15.5px}
+  .stats{
+    margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .stat{padding:18px 4px 16px;text-align:center}
+  .stat-num{
+    display:block;font-family:"Noto Serif SC",serif;font-size:26px;
+    font-weight:700;color:var(--gold);line-height:1.3;
+  }
+  .stat-label{display:block;font-size:11.5px;letter-spacing:.14em;color:#7d6a52;margin-top:4px}
+
+  /* ===== 通用小节 ===== */
+  .section{padding:56px 0 40px}
+  .sec-head{margin-bottom:28px}
+  .sec-head h2{
+    font-family:"Noto Serif SC",serif;font-size:26px;font-weight:700;
+    letter-spacing:.04em;color:var(--paper);
+  }
+  .sec-head h2::before{
+    content:"";display:inline-block;width:5px;height:16px;background:var(--blood);
+    vertical-align:-1px;margin-right:10px;border-radius:1px;
+  }
+  .sec-head p{color:#9c8a70;font-size:13.5px;margin-top:8px}
+
+  /* ===== 卡片网格 ===== */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{
+    background:linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%);
+    color:var(--ink);border-radius:4px;padding:22px 20px;
+    border:1px solid #c3ae86;
+    box-shadow:0 6px 0 -2px rgba(0,0,0,.35);
+    display:flex;flex-direction:column;
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .card-tag{
+    font-size:10.5px;letter-spacing:.16em;color:#8a6b3d;
+    border:1px solid #c6b08a;padding:2px 7px;border-radius:2px;
+  }
+  .card h3{
+    font-family:"Noto Serif SC",serif;font-size:17.5px;font-weight:700;
+    color:var(--ink);margin:0 0 8px;line-height:1.45;
+  }
+  .card p{font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+  .card .meta{margin-top:auto;padding-top:14px;font-size:12px;color:#8a7358}
+  .card .meta span{display:inline-block}
+
+  /* ===== 季节大卡 ===== */
+  .season{
+    background:linear-gradient(180deg,var(--paper),var(--paper2));
+    color:var(--ink);border-radius:5px;overflow:hidden;
+    border:1px solid #bda884;margin-bottom:18px;
+    box-shadow:0 8px 0 -3px rgba(0,0,0,.32);
+  }
+  .season-head{
+    display:flex;align-items:center;gap:14px;padding:16px 22px;
+    border-bottom:1px solid #cdb894;
+  }
+  .season-badge{
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;
+    color:#fff;flex-shrink:0;
+  }
+  .s-autumn .season-badge{background:#a0662a}
+  .s-winter .season-badge{background:#3d6a8a}
+  .s-spring .season-badge{background:#4d7d4a}
+  .s-summer .season-badge{background:#a8442f}
+  .season-title{display:flex;flex-direction:column}
+  .season-title strong{
+    font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.3;color:var(--ink);
+  }
+  .season-title small{font-size:12px;color:#8a7358;letter-spacing:.08em}
+  .season-days{
+    margin-left:auto;font-family:"Noto Serif SC",serif;font-size:14px;
+    color:#7a6448;border-left:1px solid #cdb894;padding-left:16px;white-space:nowrap;
+  }
+  .season-body{padding:18px 22px 20px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  .season-col h4{font-size:12px;letter-spacing:.14em;color:#8a6b3d;margin-bottom:8px}
+  .season-col h4.risk{color:var(--blood)}
+  .season-col ul{list-style:none;font-size:13.5px;color:var(--ink-soft)}
+  .season-col li{position:relative;padding-left:14px;margin-bottom:7px;line-height:1.7}
+  .season-col li::before{
+    content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+    background:var(--gold-dim);border-radius:50%;
+  }
+  .season-col li.risk::before{background:var(--blood)}
+
+  /* ===== Boss ===== */
+  .boss{
+    display:grid;grid-template-columns:120px 1fr;gap:0;
+    background:linear-gradient(180deg,var(--paper),var(--paper2));
+    color:var(--ink);border:1px solid #bda884;border-radius:4px;
+    overflow:hidden;margin-bottom:16px;box-shadow:0 6px 0 -3px rgba(0,0,0,.3);
+  }
+  .boss-side{
+    border-right:1px solid #cdb894;padding:20px 12px;text-align:center;
+    display:flex;flex-direction:column;justify-content:center;gap:6px;
+    background:rgba(0,0,0,.035);
+  }
+  .boss-side .lvl{
+    font-family:"Noto Serif SC",serif;font-size:13px;color:#8a6b3d;letter-spacing:.1em;
+  }
+  .boss-side .name{
+    font-family:"Noto Serif SC",serif;font-size:16px;font-weight:900;color:var(--ink);
+    line-height:1.35;
+  }
+  .boss-main{padding:18px 20px}
+  .boss-main h4{font-size:12px;letter-spacing:.14em;color:#8a6b3d;margin-bottom:6px}
+  .boss-main .rhythm{
+    font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;color:var(--blood);
+    margin-bottom:10px;line-height:1.5;
+  }
+  .boss-main p{font-size:13.3px;color:var(--ink-soft);line-height:1.78}
+  .boss-main p + p{margin-top:6px}
+
+  /* ===== 时间线 ===== */
+  .timeline{border-left:2px solid #4a3524;padding-left:26px;margin:8px 0 0}
+  .tl-item{position:relative;padding:0 0 26px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{
+    content:"";position:absolute;left:-33px;top:6px;width:11px;height:11px;
+    background:var(--bg);border:2px solid var(--gold);border-radius:50%;
+  }
+  .tl-when{font-size:11.5px;letter-spacing:.14em;color:var(--gold-dim);margin-bottom:4px}
+  .tl-what{
+    font-family:"Noto Serif SC",serif;font-size:15.5px;color:var(--paper);
+    font-weight:700;line-height:1.5;
+  }
+  .tl-desc{font-size:13.3px;color:#9c8a70;margin-top:5px;line-height:1.78}
+
+  /* ===== 数据表 ===== */
+  .tablewrap{overflow-x:auto;border:1px solid #4a3524;border-radius:4px;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:13.3px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid #3a2a1e}
+  th{background:#231a12;color:var(--gold-dim);font-weight:500;font-size:12px;letter-spacing:.1em}
+  td{color:#c9b89a}
+  tr:last-child td{border-bottom:none}
+  td strong{color:var(--paper);font-weight:600}
+  td span{display:inline-block}
+
+  /* ===== 流程条 ===== */
+  .flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:6px}
+  .step{
+    border:1px solid #463322;border-radius:4px;padding:16px 16px 14px;
+    background:linear-gradient(180deg,#1f1810,#191209);
+    position:relative;transition:border-color .2s,transform .2s;
+  }
+  .step:hover{border-color:var(--gold-dim);transform:translateY(-2px)}
+  .step-no{
+    position:absolute;top:-1px;right:-1px;
+    font-family:"Noto Serif SC",serif;font-size:12px;color:#6d5a44;
+    background:#2a2117;padding:2px 8px;border-radius:0 3px 0 4px;
+  }
+  .step h4{
+    font-family:"Noto Serif SC",serif;font-size:15px;color:var(--gold);
+    margin-bottom:6px;line-height:1.45;
+  }
+  .step p{font-size:12.8px;color:#a3927a;line-height:1.75}
+
+  /* ===== 清单 ===== */
+  .checks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:6px}
+  .check{
+    display:flex;gap:12px;align-items:flex-start;padding:14px 16px;
+    border:1px solid #3f2e20;border-radius:4px;background:#1b150e;
+  }
+  .check-mark{
+    flex-shrink:0;width:22px;height:22px;display:grid;place-items:center;
+    border:1px solid var(--gold-dim);border-radius:2px;color:var(--gold);
+    font-size:12px;margin-top:2px;
+  }
+  .check-body strong{
+    display:block;font-family:"Noto Serif SC",serif;font-size:14.5px;
+    color:var(--paper);line-height:1.5;margin-bottom:3px;
+  }
+  .check-body p{font-size:12.8px;color:#9c8a70;line-height:1.72}
+
+  /* ===== 提示条 ===== */
+  .tip{
+    border-left:3px solid var(--gold);background:rgba(216,162,74,.07);
+    padding:14px 18px;border-radius:0 4px 4px 0;margin:22px 0 0;
+    font-size:13.3px;color:#c0ae90;line-height:1.78;
+  }
+  .tip b{color:var(--gold)}
+
+  /* ===== 页脚 ===== */
+  footer{
+    margin-top:70px;border-top:1px solid var(--line);padding:30px 0 46px;
+    font-size:12px;color:#6d5a44;text-align:center;line-height:2;
+  }
+  footer a{color:#8f7358}
+  footer .dot{margin:0 8px;color:#3f3022}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:720px){
+    .nav-inner{height:auto;padding:10px 16px;flex-direction:column;align-items:flex-start;gap:8px}
+    .nav-links{gap:2px;justify-content:flex-start}
+    .nav-links a{padding:5px 8px;font-size:12.5px}
+    .hero{padding:44px 0 36px}
+    .season-body{grid-template-columns:1fr}
+    .boss{grid-template-columns:82px 1fr}
+    .boss-side .name{font-size:14px}
+    .section{padding:38px 0 26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#/home">
+      <span class="brand-main">饥困荒野</span>
+      <span class="brand-sub">SURVIVAL MANUAL</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#/home" data-view="home"><span>总览</span></a>
+      <a href="#/seasons" data-view="seasons"><span>四季</span></a>
+      <a href="#/boss" data-view="boss"><span>季节Boss</span></a>
+      <a href="#/deer" data-view="deer"><span>无眼鹿</span></a>
+      <a href="#/farm" data-view="farm"><span>家园种植</span></a>
+      <a href="#/celestial" data-view="celestial"><span>天体主线</span></a>
+      <a href="#/start" data-view="start"><span>开局清单</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===== 视图：总览 ===== -->
+<section class="view on" id="v-home">
+  <div class="hero">
+    <div class="eyebrow">Don't Starve 正版多人生存手游 · 攻略手册</div>
+    <h1>在<em>永恒领域</em>活下去，<br>从看懂四季开始。</h1>
+    <p class="lede">四季节奏、季节 Boss 打法、无眼鹿圈养、家园种植与天体主线——把散落在各处的经验整理成一条能照着走的生存路线。</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">季 节</span></div>
+      <div class="stat"><span class="stat-num">70</span><span class="stat-label">天 一 轮</span></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">季 节 BOSS</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">主 线 节 点</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <h2>从哪里开始</h2>
+      <p>按你当前的进度选一块看，不用从头读到尾。</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="#/seasons">
+        <div class="card-top"><span class="card-tag">CHAPTER 01</span><span class="card-tag">必读</span></div>
+        <h3>四季生存节奏</h3>
+        <p>秋 20 天、冬 15 天、春 20 天、夏 15 天。每季的致命点都不一样，先把温度和精神管住。</p>
+        <div class="meta"><span>温度 · 降雨 · 自燃 · 精神值</span></div>
+      </a>
+      <a class="card" href="#/boss">
+        <div class="card-top"><span class="card-tag">CHAPTER 02</span></div>
+        <h3>四只季节 Boss</h3>
+        <p>麋鹿鹅、蚁狮、熊獾、独眼巨鹿。记住每只的节奏口令：打 2 走 1、打 3 走 1。</p>
+        <div class="meta"><span>打法节奏 · 保命道具</span></div>
+      </a>
+      <a class="card" href="#/deer">
+        <div class="card-top"><span class="card-tag">CHAPTER 03</span><span class="card-tag">进阶</span></div>
+        <h3>无眼鹿与鹿角</h3>
+        <p>秋季第 3~5 天刷新，冬季长角。会圈的人整个冬天鹿角不断，不会圈的只能追着跑。</p>
+        <div class="meta"><span>刷新规律 · 圈养技巧 · 宝石鹿</span></div>
+      </a>
+      <a class="card" href="#/farm">
+        <div class="card-top"><span class="card-tag">CHAPTER 04</span></div>
+        <h3>家园种植</h3>
+        <p>开荒、浇水、换季、收获一条龙，加上变异巨大化作物的特别照料。</p>
+        <div class="meta"><span>作物 · 保鲜 · 变异</span></div>
+      </a>
+      <a class="card" href="#/celestial">
+        <div class="card-top"><span class="card-tag">CHAPTER 05</span><span class="card-tag">长线</span></div>
+        <h3>天体主线全流程</h3>
+        <p>从破损月台到天体英雄，八个节点一次理清，不用来回查攻略。</p>
+        <div class="meta"><span>月台 · 档案馆 · 珍珠帝王蟹</span></div>
+      </a>
+      <a class="card" href="#/start">
+        <div class="card-top"><span class="card-tag">CHAPTER 00</span></div>
+        <h3>开局 20 天清单</h3>
+        <p>秋季是黄金窗口，五类基础材料、四座核心建筑，以及猪镇的第一笔交易。</p>
+        <div class="meta"><span>资源优先级 · 猪镇经济</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="tip">
+    <b>一句话总纲：</b>活过第一轮四季的关键不是战斗，是<b>提前一步把温度、精神和建筑材料备好</b>。秋季偷懒的人，冬天一定在补课。
+  </div>
+</section>
+
+<!-- ===== 视图：四季 ===== -->
+<section class="view" id="v-seasons">
+  <div class="section">
+    <div class="sec-head">
+      <h2>四季生存节奏</h2>
+      <p>一年 70 天：秋 20 → 冬 15 → 春 20 → 夏 15。季节顺序固定，可以提前布防。</p>
+    </div>
+
+    <div class="season s-autumn">
+      <div class="season-head">
+        <div class="season-badge">秋</div>
+        <div class="season-title"><strong>秋季 · 黄金窗口期</strong><small>温差小，昼长夜短</small></div>
+        <div class="season-days">约 20 天</div>
+      </div>
+      <div class="season-body">
+        <div class="season-col">
+          <h4>优先要做</h4>
+          <ul>
+            <li>勘探地图，锁定猪镇、矿区、蜂巢、沼泽位置</li>
+            <li>采集木材、石头、金块、草、树枝五类基础材料</li>
+            <li>解锁科学机器、炼金引擎、冰箱、烹饪锅</li>
+            <li>顺手圈一块地，为冬天储物和取暖留位置</li>
+          </ul>
+        </div>
+        <div class="season-col">
+          <h4 class="risk">别拖到冬季</h4>
+          <ul class="risk">
+            <li>保暖衣物、暖石、篝火燃料必须在入冬前备齐</li>
+            <li>秋季第 3~5 天无眼鹿生成，想收鹿角要趁早</li>
+            <li>没建好冰箱，食物会在冬天成批坏掉</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="season s-winter">
+      <div class="season-head">
+        <div class="season-badge">冬</div>
+        <div class="season-title"><strong>冬季 · 低温是唯一主题</strong><small>体温跌破 0℃ 持续掉血</small></div>
+        <div class="season-days">约 15 天</div>
+      </div>
+      <div class="season-body">
+        <div class="season-col">
+          <h4>三层防护</h4>
+          <ul>
+            <li>保暖衣物 + 篝火，维持基础体温</li>
+            <li>暖石循环充能：出门带热的，回营换冷的</li>
+            <li>控制探险频次与路线长度，别一口气跑远图</li>
+          </ul>
+        </div>
+        <div class="season-col">
+          <h4 class="risk">常见死法</h4>
+          <ul class="risk">
+            <li>没有备份暖石，来回一趟全在冻血</li>
+            <li>夜间赶路，篝火熄了才发现没带燃料</li>
+            <li>冬季 Boss 独眼巨鹿专挑建筑拆，家里没围栏</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="season s-spring">
+      <div class="season-head">
+        <div class="season-badge">春</div>
+        <div class="season-title"><strong>春季 · 雨、雷与精神值</strong><small>工具耐久损耗提升约 30%</small></div>
+        <div class="season-days">约 20 天</div>
+      </div>
+      <div class="season-body">
+        <div class="season-col">
+          <h4>必备物资</h4>
+          <ul>
+            <li>雨伞、防水帽、防水背包，三件缺一不可</li>
+            <li>避雷针提前部署在关键建筑与作物区顶部</li>
+            <li>多备工具，雨天耐久掉得比平时快</li>
+          </ul>
+        </div>
+        <div class="season-col">
+          <h4 class="risk">雨天连锁反应</h4>
+          <ul class="risk">
+            <li>潮湿加速精神值衰减，紫色蘑菇、肉干常备</li>
+            <li>没避雷针，一道雷能把你的营地点着</li>
+            <li>春季 Boss 麋鹿鹅会振飞武器，多带一把备用</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="season s-summer">
+      <div class="season-head">
+        <div class="season-badge">夏</div>
+        <div class="season-title"><strong>夏季 · 高温与自燃</strong><small>体温超 55℃ 开始掉血</small></div>
+        <div class="season-days">约 15 天</div>
+      </div>
+      <div class="season-body">
+        <div class="season-col">
+          <h4>降温方案</h4>
+          <ul>
+            <li>寒冰护符提供基础体温缓冲</li>
+            <li>清凉帽降低热量积累速率</li>
+            <li>暖石反向制冷，配合雪球发射器自动灭火</li>
+            <li>洞穴是天然避暑空间，可以整季搬进去</li>
+          </ul>
+        </div>
+        <div class="season-col">
+          <h4 class="risk">最容易被低估</h4>
+          <ul class="risk">
+            <li>地表可燃物会自燃，一堆木头能烧掉半个营地</li>
+            <li>没有雪球发射器，只能眼看建筑烧完</li>
+            <li>夏季 Boss 蚁狮在地下，需要冰暖石投喂</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>季节切换提醒：</b>每次换季前几天就把对应的护具做出来。饥荒的天气从不会给你缓冲时间，是<b>你提前，而不是它迟到</b>。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：Boss ===== -->
+<section class="view" id="v-boss">
+  <div class="section">
+    <div class="sec-head">
+      <h2>四只季节 Boss</h2>
+      <p>打法核心只有一句：记住「打几下、走几步」，别贪刀。</p>
+    </div>
+
+    <div class="boss">
+      <div class="boss-side"><span class="lvl">春季</span><span class="name">麋鹿鹅</span></div>
+      <div class="boss-main">
+        <h4>节奏口令</h4>
+        <div class="rhythm">打 2 走 1 · 见仰天蓄力立刻后撤</div>
+        <p>会吼叫振飞你手上的武器，所以<b>随身带两把武器</b>，被振掉一把不至于手无寸铁。</p>
+        <p>看到它仰天蓄力吼叫，先撤出范围，等音波过去再贴回来继续打 2 走 1。</p>
+      </div>
+    </div>
+
+    <div class="boss">
+      <div class="boss-side"><span class="lvl">夏季</span><span class="name">蚁狮</span></div>
+      <div class="boss-main">
+        <h4>节奏口令</h4>
+        <div class="rhythm">冰暖石投喂 → 冻住猛攻 → 打 2 走 1</div>
+        <p>用冰暖石投喂把它冻住，抓住被冻的窗口集中输出，其余时间按打 2 走 1 磨。</p>
+        <p>地上出现<b>黑圈预警</b>要立刻离开，那是秒杀级的范围攻击。</p>
+      </div>
+    </div>
+
+    <div class="boss">
+      <div class="boss-side"><span class="lvl">秋季</span><span class="name">熊獾</span></div>
+      <div class="boss-main">
+        <h4>节奏口令</h4>
+        <div class="rhythm">先打 1 走 1，再转打 2 走 1</div>
+        <p>攻击循环通常是「拍、拍、震地」，起手用打 1 走 1 摸清节奏，稳定后再打 2 走 1。</p>
+        <p>靠近它会持续掉精神值，<b>肉干和熟绿蘑菇</b>要带够，别在精神崩溃时硬打。</p>
+      </div>
+    </div>
+
+    <div class="boss">
+      <div class="boss-side"><span class="lvl">冬季</span><span class="name">独眼巨鹿</span></div>
+      <div class="boss-main">
+        <h4>节奏口令</h4>
+        <div class="rhythm">打 3 走 1 或打 5 走 1 · 拆家狂魔</div>
+        <p>会施加冰冻与精神值负面效果，还能拆建筑，<b>先把它引离营地再打</b>。</p>
+        <p>手稳用打 5 走 1，求稳用打 3 走 1；全程啃肉干、熟绿蘑菇压精神。</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>通用准备：</b>满耐久武器 + 护甲 + 一背包的食物和回血道具，以及一条<b>能跑掉的退路</b>。打不过就跑，Boss 不会追你到天亮。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：无眼鹿 ===== -->
+<section class="view" id="v-deer">
+  <div class="section">
+    <div class="sec-head">
+      <h2>无眼鹿：整个冬天的鹿角来源</h2>
+      <p>它们按季节时钟行动，摸清规律后可以稳定收角，甚至圈养。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-when">秋季 · 第 3~5 天</div>
+        <div class="tl-what">鹿群生成</div>
+        <div class="tl-desc">每个生成地一次出 4~6 只，优先选远离所有玩家的区域。当某个鹿群数量超过 7 只，这个生成地就不会再刷新。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">冬季 · 来临时</div>
+        <div class="tl-what">整群迁徙</div>
+        <div class="tl-desc">鹿群朝一个随机方向移动，大约 1 天后开始逐个长出角——这就是收鹿角的窗口期。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">冬季 · 结束前后 2 天</div>
+        <div class="tl-what">从世界消失</div>
+        <div class="tl-desc">默认会消失。但若它们周围 30 距离单位内存在 10 个以上建筑或墙体，鹿群就不会走——这就是圈养的原理。</div>
+      </div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:26px">
+      <table>
+        <thead><tr><th>行为</th><th>细节</th><th>利用方式</th></tr></thead>
+        <tbody>
+          <tr><td><strong>受击逃窜</strong></td><td>一只被打，整群跟着逃</td><td>从外圈往里赶，别一上来打中间的</td></tr>
+          <tr><td><strong>撞墙</strong></td><td>逃窜时撞到墙会掉血</td><td>用围墙做通道，赶鹿撞墙磨血</td></tr>
+          <tr><td><strong>撞树</strong></td><td>有角时撞树会掉落 1 个鹿角</td><td>鹿角树阵：把树排成一条线</td></tr>
+          <tr><td><strong>夜间作息</strong></td><td>晚上就地睡觉，被打醒才逃</td><td>夜里贴脸输出，白天整群跑得飞快</td></tr>
+          <tr><td><strong>合群条件</strong></td><td>两只鹿距离够近才会一起移动</td><td>别让它们散开，散了就赶不动</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head" style="margin-top:40px">
+      <h2 style="font-size:22px">镶嵌宝石的无眼鹿</h2>
+      <p>跟随克劳斯一同生成，是打克劳斯时最烦的干扰项。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><span class="card-tag">红宝石</span></div>
+        <h3>免疫火焰，解冻速度翻倍</h3>
+        <p>别用火系手段浪费时间。对付它的思路是<b>冻结</b>而不是烧。</p>
+        <div class="meta"><span>建议：冰系控制</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-tag">蓝宝石</span></div>
+        <h3>免疫冰冻</h3>
+        <p>冰系对它完全无效，反过来用<b>点燃</b>限制它。</p>
+        <div class="meta"><span>建议：火系压制</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-tag">技巧</span></div>
+        <h3>把红鹿冻结、蓝鹿点燃</h3>
+        <p>两种异常一上身，<b>克劳斯就无法指挥它们</b>，战斗难度直接降一档。</p>
+        <div class="meta"><span>克劳斯战核心操作</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-tag">战利品</span></div>
+        <h3>克劳斯死后自动解项圈</h3>
+        <p>宝石鹿不再有攻击性，掉落对应的红宝石或蓝宝石，等于白送一份材料。</p>
+        <div class="meta"><span>别急着杀，等克劳斯倒</span></div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>圈养要点：</b>冬季消失前在鹿群活动半径内布下 10 个以上建筑或墙体，它们就会留下来陪你过完整个季节。围栏别太密，留出赶鹿的通道。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：家园种植 ===== -->
+<section class="view" id="v-farm">
+  <div class="section">
+    <div class="sec-head">
+      <h2>家园种植：从一块田到荒野农场</h2>
+      <p>开荒、浇水、换季、收获一条龙，是长期存档最稳的食物来源。</p>
+    </div>
+
+    <div class="flow">
+      <div class="step"><span class="step-no">01</span><h4>开荒</h4><p>在家园范围内清出连片土地，把杂草、石块、树桩先处理干净，再规划种植区和水源位置。</p></div>
+      <div class="step"><span class="step-no">02</span><h4>播种与浇水</h4><p>按季节选作物，保持浇水节奏。缺水会直接拖慢生长，宁可多种几块也别让一块旱着。</p></div>
+      <div class="step"><span class="step-no">03</span><h4>换季管理</h4><p>换季前收掉成熟作物，重新安排下一季的品类。夏季注意自燃，冬季注意低温冻伤。</p></div>
+      <div class="step"><span class="step-no">04</span><h4>收获与保鲜</h4><p>仓库用来保鲜，别把收成堆在地上。多余种子可以喂鸟，翻一翻能换出新种子。</p></div>
+    </div>
+
+    <div class="sec-head" style="margin-top:46px">
+      <h2 style="font-size:22px">变异巨大化作物</h2>
+      <p>巨大化不够，还得长出“奇异”的外观——这是种田人的第二关。</p>
+    </div>
+
+    <div class="boss" style="grid-template-columns:1fr">
+      <div class="boss-main">
+        <h4>触发方式</h4>
+        <div class="rhythm">为作物施加特别照料 → 培育出稀有变异外观</div>
+        <p>对作物进行<b>特别照料</b>，在生长过程中触发灵感，才有机会长出巨大化并带变异的作物。</p>
+        <p>收获变异作物可以<b>解锁图鉴</b>，集齐后拿到「巨物农学家」专属头衔。这是一条长期玩法，不用指望一季就刷满。</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="card">
+        <div class="card-top"><span class="card-tag">日常</span></div>
+        <h3>固定照料节奏</h3>
+        <p>每天同一时间巡田，照料、浇水、补种一次做完，别漏掉任何一块。</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-tag">储备</span></div>
+        <h3>种子循环</h3>
+        <p>收成后把多余种子喂鸟翻新，形成“收—喂—种”的闭环，不用一直外出找种。</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-tag">风险</span></div>
+        <h3>换季前必须收完</h3>
+        <p>跨季留在田里的作物大概率报废，换季倒计时开始就先收一轮。</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>提醒：</b>巨大化与变异受照料方式和生长条件影响，同一块地反复试才能摸出自己的配比。攻略能给方法，具体数据以你所在版本的图鉴为准。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：天体主线 ===== -->
+<section class="view" id="v-celestial">
+  <div class="section">
+    <div class="sec-head">
+      <h2>天体主线：八个节点打到天体英雄</h2>
+      <p>流程长但不复杂，难的是每一步要带对东西、守对地方。</p>
+    </div>
+
+    <div class="flow">
+      <div class="step"><span class="step-no">01</span><h4>找到破损月台</h4><p>在地图上定位破损的月台，这是整条主线的起点，先记好位置再回家备货。</p></div>
+      <div class="step"><span class="step-no">02</span><h4>月圆之夜插法杖</h4><p>等到月圆，把唤星者法杖插上去召唤月亮，随后必须守住这里。</p></div>
+      <div class="step"><span class="step-no">03</span><h4>扛住月狗与疯猪</h4><p>月狗、疯猪会一波接一波冲过来，提前布防、带够武器和食物再开始。</p></div>
+      <div class="step"><span class="step-no">04</span><h4>拿彩虹宝石</h4><p>守住之后的产出就是彩虹宝石，主线继续推进的关键道具。</p></div>
+      <div class="step"><span class="step-no">05</span><h4>远古档案馆解谜</h4><p>带宝石去远古档案馆完成解谜，这一步考验的是准备与路线，不是操作。</p></div>
+      <div class="step"><span class="step-no">06</span><h4>月岛拼天体装置</h4><p>前往月岛，把天体装置组装起来，为后面的召唤做准备。</p></div>
+      <div class="step"><span class="step-no">07</span><h4>珍珠帝王蟹 · 约束静电</h4><p>击败珍珠帝王蟹，再找老瓦刷出约束静电，用来升级月亮虹吸器。</p></div>
+      <div class="step"><span class="step-no">08</span><h4>决战天体英雄</h4><p>升级完成即可召唤天体英雄。击败后交出启迪碎片，<b>月后阶段正式开启</b>。</p></div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:26px">
+      <table>
+        <thead><tr><th>阶段</th><th>关键产出</th><th>失败常见原因</th></tr></thead>
+        <tbody>
+          <tr><td><strong>月台守夜</strong></td><td>彩虹宝石</td><td>没布防就去插法杖，被月狗冲散</td></tr>
+          <tr><td><strong>档案馆</strong></td><td>解谜进度</td><td>没带宝石或走错路线，来回重跑</td></tr>
+          <tr><td><strong>月岛</strong></td><td>天体装置</td><td>材料不全，装置拼不起来</td></tr>
+          <tr><td><strong>珍珠帝王蟹</strong></td><td>后续材料</td><td>装备没跟上，硬打被耗死</td></tr>
+          <tr><td><strong>天体英雄</strong></td><td>启迪碎片</td><td>虹吸器没升级，输出不够</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip">
+      <b>顺序别乱：</b>这条主线是链条式的，前一步的产出就是后一步的钥匙。缺件时优先补前一段，而不是硬闯后一段。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：开局清单 ===== -->
+<section class="view" id="v-start">
+  <div class="section">
+    <div class="sec-head">
+      <h2>开局 20 天清单</h2>
+      <p>秋季开局最舒服：温差小，不用同时应付高温和极寒。把这段时间用满，后面两季会轻松很多。</p>
+    </div>
+
+    <div class="checks">
+      <div class="check">
+        <span class="check-mark">1</span>
+        <div class="check-body"><strong>先定出生点周边</strong><p>看清附近有没有树林、矿脉、草场和水源，决定第一个营地放在哪。</p></div>
+      </div>
+      <div class="check">
+        <span class="check-mark">2</span>
+        <div class="check-body"><strong>五类基础材料</strong><p>木材、石头、金块、草、树枝。这五样决定了你前期的建筑和工具上限。</p></div>
+      </div>
+      <div class="check">
+        <span class="check-mark">3</span>
+        <div class="check-body"><strong>四座核心建筑</strong><p>科学机器 → 炼金引擎 → 冰箱 → 烹饪锅。按这个顺序解锁，别跳步。</p></div>
+      </div>
+      <div class="check">
+        <span class="check-mark">4</span>
+        <div class="check-body"><strong>找猪镇做第一笔交易</strong><p>猪镇是重要据点。用猪居民喜欢的物品换呼噜币，再向猪猪市长买房契解锁居所。</p></div>
+      </div>
+      <div class="check">
+        <span class="check-mark">5</span>
+        <div class="check-body"><strong>金块的稳定来源</strong><p>地表带黄色闪电状纹理的高耸矿石，用鹤嘴锄开采直接出金块。草原与森林交界处密度较高。</p></div>
+      </div>
+      <div class="check">
+        <span class="check-mark">6</span>
+        <div class="check-body"><strong>入冬前备齐保暖</strong><p>保暖衣物、暖石、篝火燃料三件套，缺一样都会在冬天用血补。</p></div>
+      </div>
+      <div class="check">
+        <span class="check-mark">7</span>
+        <div class="check-body"><strong>顺手记录鹿群位置</strong><p>秋季第 3~5 天无眼鹿会刷新，看到就记坐标，冬天再回来收角。</p></div>
+      </div>
+      <div class="check">
+        <span class="check-mark">8</span>
+        <div class="check-body"><strong>给营地留出扩建空间</strong><p>第一间屋子别贴死墙边，后期冰箱、锅、箱子、雪球发射器都要位置。</p></div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>零氪思路：</b>开局果断选秋季，把温差问题绕过去。前期靠采集和猪镇交易滚资源，别急着下洞穴、别急着打 Boss——<b>活过第一轮四季本身就是最大的进度</b>。
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div>饥困荒野 · 生存手册　|　四季 · Boss · 无眼鹿 · 种植 · 天体主线</div>
+  <div>内容为玩法整理，具体数值以游戏内图鉴与你所在版本为准</div>
+  <div class="dot">·　·　·</div>
+</footer>
+
+<script>
+(function(){
+  var views = ['home','seasons','boss','deer','farm','celestial','start'];
+
+  function route(){
+    var h = (location.hash || '').replace(/^#\//, '');
+    if (views.indexOf(h) === -1) h = 'home';
+
+    views.forEach(function(v){
+      var el = document.getElementById('v-' + v);
+      if (el) el.classList.toggle('on', v === h);
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('data-view') === h);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'auto' : 'auto' });
+  }
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('DOMContentLoaded', route);
+  route();
+})();
+</script>
+</body>
+</html>
